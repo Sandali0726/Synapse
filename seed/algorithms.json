@@ -1,0 +1,240 @@
+{
+  "course": "Intro to Algorithms",
+  "concepts": [
+    {"id": "variables", "name": "Variables & Types", "difficulty": 1,
+     "summary": "Named storage for values; every value has a type such as int, float, string or bool.",
+     "prerequisites": [],
+     "questions": [
+       {"text": "After `x = 3; y = x; x = 5`, what is `y` (for plain integers)?", "options": ["3", "5", "8", "An error"], "answer_index": 0,
+        "explanation": "`y = x` copies the value 3 at that moment; rebinding x later doesn't change y."}
+     ]},
+    {"id": "control_flow", "name": "Conditionals & Loops", "difficulty": 1,
+     "summary": "if/else chooses a branch; for and while loops repeat a block until a condition stops them.",
+     "prerequisites": ["Variables & Types"],
+     "questions": [
+       {"text": "How many times does `for i in range(2, 10, 3)` run its body?", "options": ["2", "3", "4", "8"], "answer_index": 1,
+        "explanation": "i takes the values 2, 5 and 8, so the body runs 3 times."}
+     ]},
+    {"id": "functions", "name": "Functions", "difficulty": 1,
+     "summary": "Reusable named blocks of code that take parameters and return a value; each call gets its own local variables.",
+     "prerequisites": ["Conditionals & Loops"],
+     "questions": [
+       {"text": "A function sets a local variable `count = 0`. It is called twice. What does the second call see when it starts?", "options": ["The value left by the first call", "A fresh `count` that starts at 0", "An error: `count` already exists", "It depends on the return value"], "answer_index": 1,
+        "explanation": "Each call creates new local variables, so nothing carries over between calls."},
+       {"text": "What does a function without a `return` statement return in Python?", "options": ["0", "An empty string", "None", "Its last expression"], "answer_index": 2,
+        "explanation": "Falling off the end of a Python function returns None."}
+     ]},
+    {"id": "call_stack", "name": "The Call Stack", "difficulty": 2,
+     "summary": "Each function call pushes a frame holding its parameters, locals and return address; returning pops the frame and resumes the caller.",
+     "prerequisites": ["Functions"],
+     "questions": [
+       {"text": "`a()` calls `b()`, and `b()` calls `c()`. While `c` runs, which frames are on the call stack (bottom to top)?", "options": ["c", "a, b, c", "c, b, a", "a, c"], "answer_index": 1,
+        "explanation": "Frames are pushed in call order, so a is at the bottom and c on top. c's frame is popped first when it returns."},
+       {"text": "What usually causes a 'maximum recursion depth exceeded' / stack overflow error?", "options": ["A loop that runs forever", "Too many frames pushed without returning, e.g. a missing base case", "Using too much heap memory", "Returning from a function twice"], "answer_index": 1,
+        "explanation": "The stack has a fixed size. Calls that never reach a return keep pushing frames until it runs out."}
+     ]},
+    {"id": "recursion", "name": "Recursion", "difficulty": 3,
+     "summary": "A function that calls itself on a smaller input, with a base case that stops the calls; the call stack remembers each pending call.",
+     "prerequisites": ["Functions", "The Call Stack"],
+     "questions": [
+       {"text": "`def f(n): return 1 if n <= 1 else n * f(n - 1)`. What is `f(4)`?", "options": ["4", "10", "24", "Infinite recursion"], "answer_index": 2,
+        "explanation": "f(4) = 4 * 3 * 2 * f(1) = 24."},
+       {"text": "What is the job of the base case in a recursive function?", "options": ["To make it faster", "To stop the recursion by answering without another recursive call", "To store results for reuse", "To check the input type"], "answer_index": 1,
+        "explanation": "Without a base case every call makes another call, and the stack overflows."}
+     ]},
+    {"id": "arrays", "name": "Arrays & Lists", "difficulty": 1,
+     "summary": "Ordered collections indexed from 0; reading by index is O(1), inserting in the middle is O(n).",
+     "prerequisites": ["Conditionals & Loops"],
+     "questions": [
+       {"text": "For a list `a` of length n, what is the index of its last element?", "options": ["n", "n - 1", "n + 1", "-n"], "answer_index": 1,
+        "explanation": "Indexes start at 0, so the last valid index is n - 1."}
+     ]},
+    {"id": "strings", "name": "Strings", "difficulty": 1,
+     "summary": "Sequences of characters; slicing, searching and comparing them underlie text algorithms.",
+     "prerequisites": ["Arrays & Lists"],
+     "questions": [
+       {"text": "What is `'algorithm'[2:5]`?", "options": ["'gor'", "'lgo'", "'gori'", "'go'"], "answer_index": 0,
+        "explanation": "A slice includes the start index and excludes the end: indexes 2, 3, 4 are 'g', 'o', 'r'."}
+     ]},
+    {"id": "big_o", "name": "Big-O Notation", "difficulty": 2,
+     "summary": "Describes how running time or memory grows with input size, ignoring constants: O(1), O(log n), O(n), O(n log n), O(n^2).",
+     "prerequisites": ["Conditionals & Loops"],
+     "questions": [
+       {"text": "Two nested loops, each running n times, with O(1) work inside. What is the running time?", "options": ["O(n)", "O(2n)", "O(n log n)", "O(n^2)"], "answer_index": 3,
+        "explanation": "The inner body runs n * n times."}
+     ]},
+    {"id": "hash_tables", "name": "Hash Tables", "difficulty": 2,
+     "summary": "Map keys to values via a hash function for average O(1) insert and lookup (Python's dict and set).",
+     "prerequisites": ["Arrays & Lists", "Big-O Notation"],
+     "questions": [
+       {"text": "What is the average-case time to look up a key in a hash table?", "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "answer_index": 0,
+        "explanation": "The hash points straight at a bucket, so on average a lookup takes constant time."}
+     ]},
+    {"id": "linked_lists", "name": "Linked Lists", "difficulty": 2,
+     "summary": "Nodes that each hold a value and a pointer to the next node; O(1) insertion at a known node, O(n) access by position.",
+     "prerequisites": ["Arrays & Lists"],
+     "questions": [
+       {"text": "Why is reading the k-th element of a singly linked list O(k)?", "options": ["Nodes are sorted", "You must follow k pointers from the head", "It has to be copied first", "It isn't; it's O(1)"], "answer_index": 1,
+        "explanation": "There is no index arithmetic; you walk node by node from the head."}
+     ]},
+    {"id": "stacks_queues", "name": "Stacks & Queues", "difficulty": 2,
+     "summary": "A stack is last-in-first-out (push/pop); a queue is first-in-first-out (enqueue/dequeue).",
+     "prerequisites": ["Arrays & Lists", "Linked Lists"],
+     "questions": [
+       {"text": "Push 1, 2, 3 onto a stack, then pop twice. What comes out?", "options": ["1 then 2", "3 then 2", "2 then 3", "3 then 1"], "answer_index": 1,
+        "explanation": "A stack is LIFO: the last item pushed (3) comes out first, then 2."}
+     ]},
+    {"id": "sorting", "name": "Sorting Basics", "difficulty": 2,
+     "summary": "Putting items in order; simple sorts (insertion, selection) are O(n^2), comparison sorts can't beat O(n log n).",
+     "prerequisites": ["Arrays & Lists", "Big-O Notation"],
+     "questions": [
+       {"text": "What is the worst-case time of insertion sort?", "options": ["O(n)", "O(n log n)", "O(n^2)", "O(2^n)"], "answer_index": 2,
+        "explanation": "On reversed input every element shifts past all earlier ones: about n^2/2 moves."}
+     ]},
+    {"id": "binary_search", "name": "Binary Search", "difficulty": 2,
+     "summary": "Find a value in a sorted array by halving the search range each step: O(log n).",
+     "prerequisites": ["Arrays & Lists", "Sorting Basics"],
+     "questions": [
+       {"text": "About how many comparisons does binary search need for 1,000,000 sorted items in the worst case?", "options": ["About 20", "About 1,000", "About 500,000", "About 1,000,000"], "answer_index": 0,
+        "explanation": "log2(1,000,000) is about 20, since every comparison halves the range."}
+     ]},
+    {"id": "divide_conquer", "name": "Divide & Conquer", "difficulty": 3,
+     "summary": "Split a problem into independent subproblems, solve them recursively, then combine the results.",
+     "prerequisites": ["Recursion"],
+     "questions": [
+       {"text": "Which step distinguishes divide & conquer from dynamic programming?", "options": ["It uses recursion", "Its subproblems don't overlap, so nothing needs to be cached", "It always runs in O(n)", "It never combines results"], "answer_index": 1,
+        "explanation": "D&C subproblems are independent; DP exists for the case where they overlap."}
+     ]},
+    {"id": "merge_sort", "name": "Merge Sort", "difficulty": 3,
+     "summary": "Sort each half recursively, then merge the two sorted halves: O(n log n) in every case.",
+     "prerequisites": ["Divide & Conquer", "Sorting Basics"],
+     "questions": [
+       {"text": "Why is merge sort O(n log n)?", "options": ["It compares every pair", "There are log n levels of halving and each level does O(n) merging", "It uses a hash table", "It sorts in place"], "answer_index": 1,
+        "explanation": "Halving gives log n levels; merging at each level touches all n elements."}
+     ]},
+    {"id": "backtracking", "name": "Backtracking", "difficulty": 3,
+     "summary": "Build a solution step by step, recursing into each choice and undoing it when it leads to a dead end (N-Queens, Sudoku, subsets).",
+     "prerequisites": ["Recursion"],
+     "questions": [
+       {"text": "In backtracking, what happens when a partial solution violates a constraint?", "options": ["The program stops", "You undo the last choice and try the next option", "You restart from scratch", "You cache it for later"], "answer_index": 1,
+        "explanation": "Backtracking abandons that branch and returns to try the next alternative."}
+     ]},
+    {"id": "trees", "name": "Trees", "difficulty": 2,
+     "summary": "Hierarchical nodes with children and no cycles; most tree algorithms are naturally recursive.",
+     "prerequisites": ["Recursion", "Linked Lists"],
+     "questions": [
+       {"text": "How do you compute a binary tree's height most naturally?", "options": ["Sort the nodes", "1 + max(height(left), height(right)), recursively", "Count the leaves", "Use a hash table of depths"], "answer_index": 1,
+        "explanation": "A tree is defined recursively, so its height is too."}
+     ]},
+    {"id": "tree_traversal", "name": "Tree Traversal", "difficulty": 2,
+     "summary": "Visiting every node: pre-order, in-order, post-order (depth-first) or level-order (breadth-first).",
+     "prerequisites": ["Trees", "Stacks & Queues"],
+     "questions": [
+       {"text": "Which traversal of a binary search tree visits the keys in sorted order?", "options": ["Pre-order", "In-order", "Post-order", "Level-order"], "answer_index": 1,
+        "explanation": "In-order visits left subtree, node, right subtree, which follows the BST ordering."}
+     ]},
+    {"id": "bst", "name": "Binary Search Trees", "difficulty": 3,
+     "summary": "Trees where left < node < right, giving O(log n) search, insert and delete when balanced.",
+     "prerequisites": ["Trees", "Binary Search"],
+     "questions": [
+       {"text": "What is the worst-case search time in an unbalanced BST with n nodes?", "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "answer_index": 2,
+        "explanation": "Inserting sorted keys makes the tree a chain, so search walks all n nodes."}
+     ]},
+    {"id": "heaps", "name": "Heaps & Priority Queues", "difficulty": 3,
+     "summary": "A complete tree stored in an array where each parent is <= its children; O(log n) push/pop of the minimum.",
+     "prerequisites": ["Trees", "Arrays & Lists"],
+     "questions": [
+       {"text": "In a min-heap, where is the smallest element?", "options": ["At the root", "At the last leaf", "In the middle of the array", "Anywhere"], "answer_index": 0,
+        "explanation": "The heap property keeps the minimum at the root (index 0)."}
+     ]},
+    {"id": "graphs", "name": "Graphs", "difficulty": 3,
+     "summary": "Vertices connected by edges, stored as adjacency lists (dict of lists) or an adjacency matrix.",
+     "prerequisites": ["Linked Lists", "Hash Tables"],
+     "questions": [
+       {"text": "For a sparse graph with V vertices and E edges, how much memory does an adjacency list use?", "options": ["O(V)", "O(V + E)", "O(V^2)", "O(E^2)"], "answer_index": 1,
+        "explanation": "One entry per vertex plus one per edge."}
+     ]},
+    {"id": "bfs", "name": "Breadth-First Search", "difficulty": 3,
+     "summary": "Explores a graph level by level using a queue; finds shortest paths in unweighted graphs.",
+     "prerequisites": ["Graphs", "Stacks & Queues"],
+     "questions": [
+       {"text": "Which data structure drives BFS?", "options": ["A stack", "A queue", "A heap", "A hash table only"], "answer_index": 1,
+        "explanation": "A FIFO queue makes BFS finish each level before starting the next."}
+     ]},
+    {"id": "dfs", "name": "Depth-First Search", "difficulty": 3,
+     "summary": "Explores as deep as possible before backing up, using recursion (the call stack) or an explicit stack.",
+     "prerequisites": ["Graphs", "Recursion"],
+     "questions": [
+       {"text": "Recursive DFS on a graph with a very long path crashes. Why?", "options": ["DFS can't handle cycles", "Each recursive call adds a stack frame, so a deep path overflows the call stack", "The visited set gets too big", "DFS needs a queue"], "answer_index": 1,
+        "explanation": "Recursion depth equals path depth; use an explicit stack for very deep graphs."}
+     ]},
+    {"id": "topo_sort", "name": "Topological Sort", "difficulty": 4,
+     "summary": "Orders the vertices of a DAG so that every edge points forward; how course prerequisites are scheduled.",
+     "prerequisites": ["Depth-First Search"],
+     "questions": [
+       {"text": "Which graphs have a topological ordering?", "options": ["All graphs", "Only trees", "Exactly the directed acyclic graphs", "Only undirected graphs"], "answer_index": 2,
+        "explanation": "A cycle would need some edge to point backwards, so only DAGs can be ordered."}
+     ]},
+    {"id": "dijkstra", "name": "Dijkstra's Algorithm", "difficulty": 4,
+     "summary": "Shortest paths from one source with non-negative edge weights, always expanding the closest unvisited vertex via a priority queue.",
+     "prerequisites": ["Breadth-First Search", "Heaps & Priority Queues"],
+     "questions": [
+       {"text": "Why does Dijkstra's algorithm fail with negative edge weights?", "options": ["Heaps can't store negatives", "A vertex marked final could later be reached more cheaply", "It runs forever", "It only works on trees"], "answer_index": 1,
+        "explanation": "Dijkstra assumes the closest vertex is final; a negative edge can break that."}
+     ]},
+    {"id": "greedy", "name": "Greedy Algorithms", "difficulty": 3,
+     "summary": "Make the locally best choice at each step; correct only when the problem has the greedy-choice property.",
+     "prerequisites": ["Sorting Basics"],
+     "questions": [
+       {"text": "Coins are {1, 3, 4} and the target is 6. What does greedy (take the largest coin first) give?", "options": ["2 coins (3+3)", "3 coins (4+1+1)", "6 coins", "It finds no answer"], "answer_index": 1,
+        "explanation": "Greedy takes 4, then 1 and 1, using 3 coins, but 3+3 needs only 2. Greedy isn't always optimal."}
+     ]},
+    {"id": "memoization", "name": "Memoization", "difficulty": 3,
+     "summary": "Cache the result of each recursive call by its arguments so repeated subproblems are computed only once (top-down DP).",
+     "prerequisites": ["Recursion", "Hash Tables"],
+     "questions": [
+       {"text": "Naive recursive Fibonacci is O(2^n). What does memoizing it make it?", "options": ["O(2^n)", "O(n^2)", "O(n)", "O(1)"], "answer_index": 2,
+        "explanation": "Each fib(k) for k <= n is computed once and then read from the cache."},
+       {"text": "What is the memo usually keyed by?", "options": ["The call stack depth", "The function's arguments (the subproblem)", "The time of the call", "The return value"], "answer_index": 1,
+        "explanation": "The arguments identify the subproblem, so they are the cache key."}
+     ]},
+    {"id": "dynamic_programming", "name": "Dynamic Programming", "difficulty": 4,
+     "summary": "Solve problems with overlapping subproblems and optimal substructure by computing each subproblem once, top-down (memoized recursion) or bottom-up (a table).",
+     "prerequisites": ["Memoization", "Arrays & Lists"],
+     "questions": [
+       {"text": "Which two properties make a problem a good fit for dynamic programming?", "options": ["Sorted input and unique keys", "Overlapping subproblems and optimal substructure", "A greedy choice and no recursion", "Constant time and constant memory"], "answer_index": 1,
+        "explanation": "Overlap makes caching pay off; optimal substructure lets you build answers from sub-answers."},
+       {"text": "In bottom-up DP for climbing stairs (1 or 2 steps), what is `ways[i]`?", "options": ["ways[i-1] * ways[i-2]", "ways[i-1] + ways[i-2]", "i * 2", "ways[i-1] + 1"], "answer_index": 1,
+        "explanation": "The last step was either 1 or 2 stairs, so add both counts."}
+     ]},
+    {"id": "knapsack", "name": "0/1 Knapsack", "difficulty": 4,
+     "summary": "Choose items with weights and values to maximise value within a capacity; classic DP over (item, capacity).",
+     "prerequisites": ["Dynamic Programming"],
+     "questions": [
+       {"text": "What is the time complexity of the standard knapsack DP with n items and capacity W?", "options": ["O(n)", "O(nW)", "O(2^n)", "O(W log n)"], "answer_index": 1,
+        "explanation": "The table has n * W cells, each filled in O(1)."}
+     ]},
+    {"id": "edit_distance", "name": "Edit Distance", "difficulty": 4,
+     "summary": "The minimum insertions, deletions and substitutions to turn one string into another; DP over prefixes.",
+     "prerequisites": ["Dynamic Programming", "Strings"],
+     "questions": [
+       {"text": "What is the edit distance between 'cat' and 'cut'?", "options": ["0", "1", "2", "3"], "answer_index": 1,
+        "explanation": "Substitute 'a' with 'u': one edit."}
+     ]}
+  ],
+  "demo_student": {
+    "id": "alex",
+    "name": "Alex",
+    "mastery": {
+      "variables": 0.95, "control_flow": 0.9, "functions": 0.85, "arrays": 0.85, "strings": 0.72,
+      "big_o": 0.75, "hash_tables": 0.8, "linked_lists": 0.66, "stacks_queues": 0.62, "sorting": 0.7,
+      "binary_search": 0.68, "greedy": 0.64,
+      "call_stack": 0.3, "recursion": 0.35, "memoization": 0.2, "dynamic_programming": 0.15
+    },
+    "past_session": {
+      "days_ago": 1,
+      "discussed": ["dynamic_programming", "memoization"],
+      "note": "Alex struggled with climbing-stairs DP and memoized Fibonacci. Wrong answers on both; suspect the problem is earlier in the chain. Next time: check recursion and the call stack before more DP."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.env
+build/
+dist/
+# local stores; data/synapse.rl (the demo store) is committed on purpose
+*.rl
+!data/synapse.rl
