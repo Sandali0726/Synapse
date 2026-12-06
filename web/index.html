@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synapse: find the real reason you're stuck</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/vendor/cytoscape.min.js"></script>
+  <script src="/static/vendor/dagre.min.js"></script>
+  <script src="/static/vendor/cytoscape-dagre.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <circle cx="7" cy="9" r="4"/><circle cx="25" cy="7" r="3"/><circle cx="16" cy="24" r="5"/>
+        <path d="M10 11 L14 20 M22 9 L18 20 M10 8 L22 7" stroke-width="2"/>
+      </svg>
+      <span>Synapse</span>
+      <small>find the real reason you're stuck</small>
+    </div>
+    <div class="meta">
+      <span id="stats"></span>
+      <span id="mode" class="badge"></span>
+      <span id="student" class="badge student"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div id="quiz" class="quiz hidden"></div>
+      <form id="ask" class="ask">
+        <input id="msg" autocomplete="off" placeholder="e.g. I'm stuck on dynamic programming">
+        <button type="submit">Ask</button>
+      </form>
+      <div class="suggest" id="suggest">
+        <button data-q="I'm stuck on dynamic programming">Stuck on DP</button>
+        <button data-q="What should I learn next?">What next?</button>
+        <button data-q="What did we do last time?">Last session</button>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="toolbar">
+        <button id="btn-ready" title="Concepts whose prerequisites you've mastered">Ready to learn</button>
+        <button id="btn-reset" title="Clear highlights">Clear</button>
+        <label class="upload" title="Read your notes into the graph (needs Claude)">
+          Upload notes<input type="file" id="file" accept=".md,.txt,.pdf,.markdown" hidden>
+        </label>
+        <label class="toggle"><input type="checkbox" id="show-cypher"> Show Cypher</label>
+      </div>
+      <div id="cy" class="cy"></div>
+      <div class="legend">
+        <span><i class="dot untested"></i>not tested</span>
+        <span><i class="dot weak"></i>weak</span>
+        <span><i class="dot shaky"></i>shaky</span>
+        <span><i class="dot mastered"></i>mastered</span>
+        <span><i class="line"></i>arrow = "requires"</span>
+      </div>
+      <aside id="detail" class="detail hidden"></aside>
+      <div id="cypher" class="cypher hidden"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
